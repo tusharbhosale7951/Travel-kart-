@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TripKart | Your Travel Partner</title>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- BACKGROUND IMAGE -->
+  <div class="dashboard-bg"></div>
+
+  <!-- FLASH MESSAGES -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <!-- HEADER -->
+  <header class="mmt-header">
+    <div class="brand">
+      <!-- LOGO -->
+      <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="TripKart Logo">
+
+      <div class="brand-text">
+        <h1>TripKart</h1>
+        <span>Your Travel Partner</span>
+      </div>
+    </div>
+
+    <div class="user-info">
+      Hi, <strong>{{ session.user_name }}</strong>
+      <a href="/logout" class="logout-link">Logout</a>
+    </div>
+  </header>
+
+  <!-- SEARCH BAR -->
+  <section class="search-bar">
+    <input type="text" placeholder="From">
+    <input type="text" placeholder="To">
+    <input type="date">
+    <button>Search</button>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="services">
+
+    <!-- Flights -->
+    <div class="service-card">
+      ✈
+      <h3>Flights</h3>
+      <p>Book domestic & international flights</p>
+      <button onclick="location.href='/packages'">Explore</button>
+    </div>
+
+    <!-- Hotels -->
+    <div class="service-card">
+      🏨
+      <h3>Hotels</h3>
+      <p>Find best hotels at great prices</p>
+      <button onclick="location.href='/packages'">Explore</button>
+    </div>
+
+    <!-- Holiday Packages -->
+    <div class="service-card">
+      🌍
+      <h3>Holiday Packages</h3>
+      <p>Curated trips for you</p>
+      <button onclick="location.href='/packages'">Explore</button>
+    </div>
+
+    <!-- My Bookings -->
+    <div class="service-card">
+      📖
+      <h3>My Bookings</h3>
+      <p>View and manage your bookings</p>
+      <button onclick="location.href='/my-bookings'">View</button>
+    </div>
+    
+    {% if session.role == 'admin' %}
+  <div class="service-card">
+    🛠
+    <h3>Admin Panel</h3>
+    <p>Manage system</p>
+    <button onclick="location.href='/admin'">Open</button>
+  </div>
+{% endif %}
+
+
+  </section>
+
+</body>
+</html>

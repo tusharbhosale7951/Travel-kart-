@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TripKart | My Bookings</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-bg"></div>
+
+<header class="mmt-header">
+  <h1>✈ TripKart</h1>
+  <a href="/dashboard" class="logout-link">Back</a>
+</header>
+
+<section class="services">
+
+  {% if bookings %}
+    {% for b in bookings %}
+      <div class="service-card">
+        <h3>{{ b.destination }}</h3>
+        <p>{{ b.description }}</p>
+        <p><strong>Status:</strong> {{ b.status }}</p>
+        <p><strong>Booked on:</strong> {{ b.booking_date }}</p>
+
+        {% if b.status != 'Cancelled' %}
+          <a href="/cancel-booking/{{ b.id }}" class="logout-btn">
+            Cancel Booking
+          </a>
+        {% else %}
+          <p style="color:red;"><strong>Booking Cancelled</strong></p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <p style="text-align:center;">No bookings found.</p>
+  {% endif %}
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TripKart | Manage Packages</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-bg"></div>
+
+<header class="mmt-header">
+  <h1>Manage Packages</h1>
+  <a href="/admin" class="logout-link">Back</a>
+</header>
+
+<section class="services">
+
+  <!-- ADD PACKAGE FORM -->
+  <div class="service-card">
+    <h3>Add New Package</h3>
+
+    <form method="POST">
+      <input type="text" name="destination" placeholder="Destination" required>
+      <input type="number" name="price" placeholder="Price" required>
+      <input type="number" name="days" placeholder="Days" required>
+      <textarea name="description" placeholder="Description" required></textarea>
+      <input type="text" name="image" placeholder="Image filename (goa.jpg)" required>
+      <button type="submit">Add Package</button>
+    </form>
+  </div>
+
+  <!-- PACKAGE LIST -->
+  {% for p in packages %}
+  <div class="service-card">
+    <h3>{{ p.destination }}</h3>
+    <p>{{ p.description }}</p>
+    <p><strong>₹{{ p.price }}</strong> | {{ p.days }} Days</p>
+    <a href="/admin/delete-package/{{ p.id }}" class="logout-btn">
+      Delete
+    </a>
+  </div>
+  {% endfor %}
+
+</section>
+
+</body>
+</html>

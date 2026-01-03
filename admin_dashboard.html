@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TripKart | Admin Panel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-bg"></div>
+
+<header class="mmt-header">
+  <h1>Admin Panel</h1>
+  <a href="/dashboard" class="logout-link">Back</a>
+</header>
+
+<section class="services">
+
+  <div class="service-card">
+    📦
+    <h3>Manage Packages</h3>
+    <p>Add, edit and delete travel packages</p>
+    <button onclick="location.href='/admin/packages'">Open</button>
+  </div>
+
+  <div class="service-card">
+    📖
+    <h3>View Bookings</h3>
+    <p>See all user bookings</p>
+    <button onclick="location.href='/admin/bookings'">Open</button>
+  </div>
+
+</section>
+
+</body>
+</html>
